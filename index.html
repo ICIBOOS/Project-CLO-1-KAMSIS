@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Enkripsi & Dekripsi Data Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Aplikasi Penyandian Data Digital</h1>
+            <p>Enkripsi & Dekripsi dengan Mode ECB dan CBC</p>
+        </header>
+
+        <main>
+            <div class="panel-grid">
+                <section class="section-card">
+                    <h2>Pengaturan Enkripsi</h2>
+
+                    <div class="form-group">
+                        <label for="mode">Pilih Mode:</label>
+                        <select id="mode" name="mode">
+                            <option value="ecb">Mode 1: ECB (Substitusi + Permutasi + Rotasi)</option>
+                            <option value="cbc">Mode 2: CBC (Feistel + Substitusi + Permutasi)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation">Pilih Operasi:</label>
+                        <select id="operation" name="operation">
+                            <option value="encrypt">Enkripsi</option>
+                            <option value="decrypt">Dekripsi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="key">Kunci Enkripsi (Key):</label>
+                        <input type="text" id="key" name="key" placeholder="Masukkan kunci 8-16 karakter" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-text">Text Input:</label>
+                        <textarea id="input-text" name="input-text" placeholder="Masukkan teks atau pilih file .txt" rows="6"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file-upload">Atau Upload File .txt:</label>
+                        <input type="file" id="file-upload" name="file-upload" accept=".txt">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="iv">IV (untuk CBC):</label>
+                        <input type="text" id="iv" name="iv" placeholder="Initialization Vector (hanya untuk CBC)">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="encrypt-btn" class="btn btn-primary">Proses</button>
+                        <button id="clear-btn" class="btn btn-secondary">Bersihkan</button>
+                    </div>
+                </section>
+
+                <section class="section-card">
+                    <h2>Hasil Output</h2>
+
+                    <div class="form-group">
+                        <label for="output-text">Hasil Output:</label>
+                        <textarea id="output-text" name="output-text" rows="10" readonly></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="copy-btn" class="btn btn-success">Salin Hasil</button>
+                        <button id="download-btn" class="btn btn-info">Download</button>
+                    </div>
+
+                    <div id="status" class="status-message"></div>
+                </section>
+            </div>
+
+            <section class="section-card info-section">
+                <h2>ℹ️ Informasi Mode</h2>
+                <div class="mode-info">
+                    <h3>Mode ECB (Electronic Code Book)</h3>
+                    <p><strong>Kombinasi Metode:</strong> Substitusi → Permutasi → Rotasi</p>
+                    <ul>
+                        <li>Substitusi: Mengganti karakter dengan ASCII shift</li>
+                        <li>Permutasi: Mengacak posisi karakter</li>
+                        <li>Rotasi: Rotasi karakter sesuai key</li>
+                    </ul>
+                </div>
+                <div class="mode-info">
+                    <h3>Mode CBC (Cipher Block Chaining)</h3>
+                    <p><strong>Kombinasi Metode:</strong> Feistel → Substitusi → Permutasi</p>
+                    <ul>
+                        <li>Feistel: Round-based transformation dengan chaining</li>
+                        <li>Substitusi: S-Box transformation</li>
+                        <li>Permutasi: P-Box transformation</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Aplikasi Enkripsi Data Digital | Prodi S1 Teknik Komputer - Universitas Telkom</p>
+        </footer>
+    </div>
+
+    <script src="crypto-ECB.js"></script>
+    <script src="crypto-CBC.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
